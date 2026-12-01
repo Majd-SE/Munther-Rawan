@@ -8,6 +8,7 @@ const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const allowedRsvpOrigins = new Set([
   'https://maid-se.github.io',
+  'https://munther-rawan.onrender.com',
   'http://localhost:3000',
   'http://127.0.0.1:3000'
 ]);
