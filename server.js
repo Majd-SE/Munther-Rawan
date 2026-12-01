@@ -6,7 +6,12 @@ const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const allowedFiles = new Set(['index.html', 'Style.css', 'script.js', 'assets/share-card.png', 'assets/bismillah.png', 'assets/blessing.png', 'assets/card-background.jpg', 'assets/card-background-wide.png', 'assets/card-background-detail.png', 'assets/lionsys-reqa.ttf', 'assets/vinyl-record.jfif', 'assets/intro.mp4', 'assets/a-thousand-years.mp3', 'assets/monogram-gold.svg', 'assets/rose-corners.svg', 'assets/jasmine-corners.svg', 'assets/olive-corners.svg', 'assets/lavender-corners.svg', 'assets/cherry-corners.svg', 'assets/orange-blossom-corners.svg', 'assets/camellia-corners.svg', 'assets/flowers/rose-horizontal.png', 'assets/flowers/white-cascade.png', 'assets/flowers/rose-cluster.png', 'assets/flowers/garden-corner.png', 'assets/flowers/single-rose.png', 'assets/flowers/white-bouquet.png', 'assets/flowers/round-bouquet.png']);
+const allowedRsvpOrigins = new Set([
+  'https://maid-se.github.io',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000'
+]);
+const allowedFiles = new Set(['index.html', 'Style.css', 'script.js', 'rsvp-config.js', 'assets/share-card.png', 'assets/bismillah.png', 'assets/blessing.png', 'assets/card-background.jpg', 'assets/card-background-wide.png', 'assets/card-background-detail.png', 'assets/lionsys-reqa.ttf', 'assets/vinyl-record.jfif', 'assets/intro.mp4', 'assets/a-thousand-years.mp3', 'assets/monogram-gold.svg', 'assets/rose-corners.svg', 'assets/jasmine-corners.svg', 'assets/olive-corners.svg', 'assets/lavender-corners.svg', 'assets/cherry-corners.svg', 'assets/orange-blossom-corners.svg', 'assets/camellia-corners.svg', 'assets/flowers/rose-horizontal.png', 'assets/flowers/white-cascade.png', 'assets/flowers/rose-cluster.png', 'assets/flowers/garden-corner.png', 'assets/flowers/single-rose.png', 'assets/flowers/white-bouquet.png', 'assets/flowers/round-bouquet.png']);
 const rateLimits = new Map();
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 8;
@@ -201,6 +206,20 @@ function serveFile(req, res, pathname) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/api/rsvp') {
+    const origin = req.headers.origin;
+    if (origin && !allowedRsvpOrigins.has(origin)) {
+      return reply(res, 403, { error: 'هذا الموقع غير مخوّل بإرسال الرسائل.' });
+    }
+    if (origin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    }
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      return res.end();
+    }
     if (req.method !== 'POST') return reply(res, 405, { error: 'طريقة الطلب غير مدعومة.' });
     return sendRsvp(req, res);
   }
