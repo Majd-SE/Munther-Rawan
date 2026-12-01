@@ -275,7 +275,7 @@
     buttons.forEach((button) => { button.disabled = true; });
     replyStatus.textContent = 'جارٍ إرسال رسالتكم...';
     try {
-      const response = await fetch('/api/rsvp', {
+      const response = await fetch(window.RSVP_API_URL || '/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
