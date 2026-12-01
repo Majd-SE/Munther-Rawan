@@ -6,7 +6,7 @@ const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const allowedFiles = new Set(['index.html', 'Style.css', 'script.js', 'assets/intro.mp4', 'assets/a-thousand-years.mp3', 'assets/monogram-gold.svg', 'assets/rose-corners.svg', 'assets/jasmine-corners.svg', 'assets/olive-corners.svg', 'assets/lavender-corners.svg', 'assets/cherry-corners.svg', 'assets/orange-blossom-corners.svg', 'assets/camellia-corners.svg', 'assets/flowers/rose-horizontal.png', 'assets/flowers/white-cascade.png', 'assets/flowers/rose-cluster.png', 'assets/flowers/garden-corner.png', 'assets/flowers/single-rose.png', 'assets/flowers/white-bouquet.png', 'assets/flowers/round-bouquet.png']);
+const allowedFiles = new Set(['index.html', 'Style.css', 'script.js', 'assets/share-card.png', 'assets/bismillah.png', 'assets/blessing.png', 'assets/card-background.jpg', 'assets/card-background-wide.png', 'assets/card-background-detail.png', 'assets/lionsys-reqa.ttf', 'assets/vinyl-record.jfif', 'assets/intro.mp4', 'assets/a-thousand-years.mp3', 'assets/monogram-gold.svg', 'assets/rose-corners.svg', 'assets/jasmine-corners.svg', 'assets/olive-corners.svg', 'assets/lavender-corners.svg', 'assets/cherry-corners.svg', 'assets/orange-blossom-corners.svg', 'assets/camellia-corners.svg', 'assets/flowers/rose-horizontal.png', 'assets/flowers/white-cascade.png', 'assets/flowers/rose-cluster.png', 'assets/flowers/garden-corner.png', 'assets/flowers/single-rose.png', 'assets/flowers/white-bouquet.png', 'assets/flowers/round-bouquet.png']);
 const rateLimits = new Map();
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 8;
@@ -182,6 +182,12 @@ function serveFile(req, res, pathname) {
     if (error) {
       res.writeHead(404);
       return res.end('Not found');
+    }
+    if (relative === 'index.html') {
+      const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+      const protocol = forwardedProto === 'https' ? 'https' : (req.socket.encrypted ? 'https' : 'http');
+      const host = String(req.headers.host || '').replace(/[^a-zA-Z0-9.:\-\[\]]/g, '');
+      contents = Buffer.from(contents.toString('utf8').replaceAll('__PUBLIC_ORIGIN__', `${protocol}://${host}`));
     }
     res.writeHead(200, {
       'Content-Type': mimeTypes[path.extname(relative)] || 'application/octet-stream',
