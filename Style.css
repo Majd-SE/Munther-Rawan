@@ -22,7 +22,7 @@ body::before{content:none}
 @keyframes envelopeFocus{0%{filter:brightness(1) blur(1.5px)}100%{filter:brightness(1) blur(0)}}
 #intro.opening .envelope-prompt{opacity:0}
 #intro.done{opacity:0;visibility:hidden}
-.envelope-prompt{position:absolute;bottom:9%;left:0;right:0;color:var(--mute);font-size:1.25rem;font-weight:700;animation:pulse 2.4s ease-in-out infinite;transition:opacity .5s}
+.envelope-prompt{position:absolute;bottom:9%;left:0;right:0;font-family:'Sakkal Kitab','Lionsys Reqa',sans-serif;color:var(--mute);font-size:1.25rem;font-weight:700;animation:pulse 2.4s ease-in-out infinite;transition:opacity .5s}
 #intro.playing .envelope-prompt{opacity:0}
 @keyframes pulse{50%{opacity:.35}}
 /* arch card */
