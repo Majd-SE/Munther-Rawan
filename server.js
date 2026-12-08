@@ -12,7 +12,7 @@ const allowedRsvpOrigins = new Set([
   'http://localhost:3000',
   'http://127.0.0.1:3000'
 ]);
-const allowedFiles = new Set(['index.html', 'Style.css', 'script.js', 'rsvp-config.js', 'assets/share-card.png', 'assets/bismillah.png', 'assets/blessing.png', 'assets/card-background.jpg', 'assets/card-background-wide.png', 'assets/card-background-detail.png', 'assets/lionsys-reqa.ttf', 'assets/vinyl-record.jfif', 'assets/intro.mp4', 'assets/a-thousand-years.mp3', 'assets/monogram-gold.svg', 'assets/rose-corners.svg', 'assets/jasmine-corners.svg', 'assets/olive-corners.svg', 'assets/lavender-corners.svg', 'assets/cherry-corners.svg', 'assets/orange-blossom-corners.svg', 'assets/camellia-corners.svg', 'assets/flowers/rose-horizontal.png', 'assets/flowers/white-cascade.png', 'assets/flowers/rose-cluster.png', 'assets/flowers/garden-corner.png', 'assets/flowers/single-rose.png', 'assets/flowers/white-bouquet.png', 'assets/flowers/round-bouquet.png']);
+const allowedFiles = new Set(['index.html', 'Style.css', 'script.js', 'rsvp-config.js', 'assets/share-card.png', 'assets/bismillah.png', 'assets/blessing.png', 'assets/card-background.jpg', 'assets/card-background-wide.png', 'assets/card-background-detail.png', 'assets/lionsys-reqa.ttf', 'assets/sakkal-kitab-regular.ttf', 'assets/vinyl-record.jfif', 'assets/intro.mp4', 'assets/a-thousand-years.mp3', 'assets/monogram-gold.svg', 'assets/rose-corners.svg', 'assets/jasmine-corners.svg', 'assets/olive-corners.svg', 'assets/lavender-corners.svg', 'assets/cherry-corners.svg', 'assets/orange-blossom-corners.svg', 'assets/camellia-corners.svg', 'assets/flowers/rose-horizontal.png', 'assets/flowers/white-cascade.png', 'assets/flowers/rose-cluster.png', 'assets/flowers/garden-corner.png', 'assets/flowers/single-rose.png', 'assets/flowers/white-bouquet.png', 'assets/flowers/round-bouquet.png']);
 const rateLimits = new Map();
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 8;
@@ -21,6 +21,7 @@ const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.ttf': 'font/ttf',
   '.mp3': 'audio/mpeg',
   '.svg': 'image/svg+xml',
   '.png': 'image/png'
