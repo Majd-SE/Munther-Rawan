@@ -34,7 +34,7 @@
     let previousTime = 0;
     let cancelled = false;
     let pendingPixels = 0;
-    const speed = 24; // pixels per second
+    const speed = 70; // pixels per second
     const stopEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
     const stop = () => {
       if (cancelled) return;
