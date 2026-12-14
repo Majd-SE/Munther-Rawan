@@ -1,4 +1,4 @@
-:root{--w:#fffdf9;--m:#f4f0ea;--g:#ded7cd;--b:#c8beb2;--gold:#b89b63;--pink:#d8a8ad;--ink:#a47d32;--mute:#a9853d;--sage:#a9afa0}
+:root{--w:#fffdf9;--m:#f4f0ea;--g:#ded7cd;--b:#c8beb2;--gold:#b89b63;--pink:#d8a8ad;--ink:#a47d32;--mute:#a9853d;--sage:#a9afa0;--wine:#7f3044;--wine-soft:#a35667}
 @font-face{font-family:'Lionsys Reqa';src:url('assets/lionsys-reqa.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Sakkal Kitab';src:url('assets/sakkal-kitab-regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -92,12 +92,13 @@ main>section.arch:nth-of-type(3n){background-image:linear-gradient(rgba(255,253,
 /* timeline */
 .timeline{display:grid;gap:0;margin-top:18px;text-align:right}
 .timeline::before{content:none}
-.timeline article{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;direction:rtl}
+.timeline article{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:stretch;padding:12px 0;direction:rtl}
 .timeline article:not(:last-child){border-bottom:1px solid rgba(184,155,99,.24)}
 .timeline time{display:grid;place-items:center;width:66px;min-width:66px;min-height:42px;border:1px solid rgba(184,155,99,.62);border-radius:999px;background:rgba(255,253,248,.72);box-shadow:0 3px 8px rgba(92,73,44,.08),inset 0 1px 0 #fff;color:#8f6828;font-family:'Oleo Script Swash Caps',serif;font-size:1.5rem;font-weight:400;line-height:1;direction:ltr}
-.timeline article>div{padding:8px 13px;border-right:2px solid rgba(184,155,99,.5);border-radius:0 12px 12px 0;background:rgba(255,253,248,.58)}
-.timeline h3{font-size:1.05rem;font-weight:700;line-height:1.45}
-.timeline p{font-size:.88rem;color:var(--mute);line-height:1.55;margin-top:4px}
+.timeline article>div{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:9px 13px;border-right:2px solid rgba(184,155,99,.5);border-radius:0 12px 12px 0;background:rgba(255,253,248,.68)}
+.timeline h3{font-size:1.12rem;font-weight:700;line-height:1.5}
+.timeline p{font-size:.96rem;color:var(--mute);line-height:1.6;margin-top:4px}
+.timeline .timeline-place{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* venue */
 .venue-name{font-family:'Sakkal Kitab','Lionsys Reqa','Aref Ruqaa',serif;font-size:2.3rem;font-weight:700;margin:4px 0}
 #venue .mini-label{font-size:1.4rem}
