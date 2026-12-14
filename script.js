@@ -34,7 +34,7 @@
     let previousTime = 0;
     let cancelled = false;
     let pendingPixels = 0;
-    const speed = 140; // pixels per second
+    const speed = 70; // pixels per second
     const stopEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
     const stop = () => {
       if (cancelled) return;
@@ -68,7 +68,7 @@
       document.documentElement.classList.add('auto-scrolling');
       frame = requestAnimationFrame(step);
     };
-    const delayTimer = window.setTimeout(begin, 2500);
+    const delayTimer = window.setTimeout(begin, 1000);
     stopEvents.forEach((type) => window.addEventListener(type, stop, { passive: true }));
   }
   function openInvitation() {
