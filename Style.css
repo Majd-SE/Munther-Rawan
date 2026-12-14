@@ -3,6 +3,7 @@
 @font-face{font-family:'Sakkal Kitab';src:url('assets/sakkal-kitab-regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html.auto-scrolling{scroll-behavior:auto!important}
 html{scrollbar-width:thin;scrollbar-color:#c5a45e #f2eee6}
 html::-webkit-scrollbar{width:10px}
 html::-webkit-scrollbar-track{background:linear-gradient(180deg,#f8f5ef,#eee8dc)}
